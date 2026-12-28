@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Journey of Freedom</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            min-height: 100vh;
+            color: #f8fafc;
+            overflow-x: hidden;
+        }
+        .particles { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; overflow: hidden; z-index: 0; }
+        .particle { position: absolute; width: 6px; height: 6px; background: rgba(16, 185, 129, 0.6); border-radius: 50%; animation: float 15s infinite; }
+        @keyframes float {
+            0%, 100% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100vh) rotate(720deg); opacity: 0; }
+        }
+        .container { max-width: 600px; margin: 0 auto; padding: 2rem; position: relative; z-index: 1; }
+        .hero { text-align: center; padding: 4rem 0 3rem; }
+        .hero-icon { font-size: 5rem; margin-bottom: 1rem; animation: pulse 2s ease-in-out infinite; }
+        @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+        .hero-title { font-size: 2rem; font-weight: 300; margin-bottom: 0.5rem; color: #94a3b8; }
+        .counter-box { background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(59, 130, 246, 0.2)); border: 1px solid rgba(16, 185, 129, 0.3); border-radius: 1.5rem; padding: 2.5rem; margin: 2rem 0; text-align: center; backdrop-filter: blur(10px); }
+        .days-count { font-size: 6rem; font-weight: 700; background: linear-gradient(135deg, #10b981, #3b82f6, #8b5cf6); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; line-height: 1; margin-bottom: 0.5rem; }
+        .days-label { font-size: 1.5rem; color: #94a3b8; margin-bottom: 1.5rem; }
+        .time-details { display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap; }
+        .time-unit { text-align: center; }
+        .time-value { font-size: 2rem; font-weight: 600; color: #10b981; }
+        .time-label { font-size: 0.75rem; color: #64748b; text-transform: uppercase; letter-spacing: 1px; }
+        .quote { text-align: center; padding: 2rem; font-style: italic; color: #94a3b8; font-size: 1.1rem; line-height: 1.8; }
+        .quote::before { content: '"'; font-size: 2rem; color: #10b981; }
+        .quote::after { content: '"'; font-size: 2rem; color: #10b981; }
+        footer { text-align: center; color: #475569; font-size: 0.875rem; margin-top: 3rem; padding-bottom: 2rem; }
+        @media (max-width: 640px) { .days-count { font-size: 4rem; } }
+    </style>
+</head>
+<body>
+    <div class="particles" id="particles"></div>
+    <div class="container">
+        <div class="hero">
+            <div class="hero-icon">🌟</div>
+            <h1 class="hero-title">Last One</h1>
+        </div>
+        <div class="counter-box">
+            <div class="days-count" id="daysCount">---</div>
+            <div class="days-label">天</div>
+            <div class="time-details">
+                <div class="time-unit"><div class="time-value" id="hours">--</div><div class="time-label">小时</div></div>
+                <div class="time-unit"><div class="time-value" id="minutes">--</div><div class="time-label">分钟</div></div>
+                <div class="time-unit"><div class="time-value" id="seconds">--</div><div class="time-label">秒</div></div>
+            </div>
+        </div>
+        <div class="quote" id="quote">Every day is a victory. Every moment is a choice. You chose freedom.</div>
+        <footer>Keep Going 💪</footer>
+    </div>
+    <script>
+        const START_DATE = new Date('2023-09-21T11:00:00+08:00');
+        const quotes = [
+            "Every day is a victory. Every moment is a choice. You chose freedom.",
+            "Strength doesn't come from what you can do. It comes from overcoming what you once thought you couldn't.",
+            "The secret of change is to focus all your energy not on fighting the old, but on building the new.",
+            "You are stronger than you know. More capable than you ever dreamed.",
+            "One day at a time. One breath at a time. You've got this.",
+            "The best time to plant a tree was 20 years ago. The second best time is now.",
+            "Progress, not perfection.",
+        ];
+        function updateCounter() {
+            const diff = new Date() - START_DATE;
+            const days = Math.floor(diff / 86400000);
+            const hours = Math.floor((diff % 86400000) / 3600000);
+            const minutes = Math.floor((diff % 3600000) / 60000);
+            const seconds = Math.floor((diff % 60000) / 1000);
+            document.getElementById('daysCount').textContent = days.toLocaleString();
+            document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+            document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+            document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+        }
+        function setRandomQuote() {
+            document.getElementById('quote').textContent = quotes[Math.floor(Math.random() * quotes.length)];
+        }
+        function createParticles() {
+            const container = document.getElementById('particles');
+            for (let i = 0; i < 20; i++) {
+                const p = document.createElement('div');
+                p.className = 'particle';
+                p.style.left = Math.random() * 100 + '%';
+                p.style.animationDelay = Math.random() * 15 + 's';
+                p.style.animationDuration = (10 + Math.random() * 10) + 's';
+                container.appendChild(p);
+            }
+        }
+        createParticles();
+        setRandomQuote();
+        updateCounter();
+        setInterval(updateCounter, 1000);
+    </script>
+</body>
+</html>
