@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Journey of Freedom</title>
+    <title>我的最后一支烟</title>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
@@ -26,6 +26,7 @@
         .hero-icon { font-size: 5rem; margin-bottom: 1rem; animation: pulse 2s ease-in-out infinite; }
         @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
         .hero-title { font-size: 2rem; font-weight: 300; margin-bottom: 0.5rem; color: #94a3b8; }
+        .hero-sub { font-size: 0.9rem; color: #64748b; letter-spacing: 0.08em; }
         .counter-box { background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(59, 130, 246, 0.2)); border: 1px solid rgba(16, 185, 129, 0.3); border-radius: 1.5rem; padding: 2.5rem; margin: 2rem 0; text-align: center; backdrop-filter: blur(10px); }
         .days-count { font-size: 6rem; font-weight: 700; background: linear-gradient(135deg, #10b981, #3b82f6, #8b5cf6); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; line-height: 1; margin-bottom: 0.5rem; }
         .days-label { font-size: 1.5rem; color: #94a3b8; margin-bottom: 1.5rem; }
@@ -45,8 +46,9 @@
     <div class="particles" id="particles"></div>
     <div class="container">
         <div class="hero">
-            <div class="hero-icon">🌟</div>
-            <h1 class="hero-title">Last One</h1>
+            <div class="hero-icon">🚭</div>
+            <h1 class="hero-title">我的最后一支烟</h1>
+            <p class="hero-sub">从 2023 年 9 月 21 日起</p>
         </div>
         <div class="counter-box">
             <div class="days-count" id="daysCount">---</div>
@@ -57,19 +59,19 @@
                 <div class="time-unit"><div class="time-value" id="seconds">--</div><div class="time-label">秒</div></div>
             </div>
         </div>
-        <div class="quote" id="quote">Every day is a victory. Every moment is a choice. You chose freedom.</div>
-        <footer>Keep Going 💪</footer>
+        <div class="quote" id="quote">从最后一支烟起，每一天都是赢回来的。</div>
+        <footer>继续，一直在赢 💪</footer>
     </div>
     <script>
         const START_DATE = new Date('2023-09-21T11:00:00+08:00');
         const quotes = [
-            "Every day is a victory. Every moment is a choice. You chose freedom.",
-            "Strength doesn't come from what you can do. It comes from overcoming what you once thought you couldn't.",
-            "The secret of change is to focus all your energy not on fighting the old, but on building the new.",
-            "You are stronger than you know. More capable than you ever dreamed.",
-            "One day at a time. One breath at a time. You've got this.",
-            "The best time to plant a tree was 20 years ago. The second best time is now.",
-            "Progress, not perfection.",
+            "从最后一支烟起，每一天都是赢回来的。",
+            "不用和过去较劲，把力气用在新的生活上。",
+            "想抽的时候，先等三分钟。大多数时候，三分钟就过去了。",
+            "身体在慢慢变好，时间站在我这边。",
+            "一天一天来，一次呼吸一次呼吸地来。",
+            "种一棵树最好的时间是二十年前，其次是现在。",
+            "求进步，不求完美。",
         ];
         function updateCounter() {
             const diff = new Date() - START_DATE;
